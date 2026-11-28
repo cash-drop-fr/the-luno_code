@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>I'm going BETTER Socially... - Luno's Code - Complete Ebook + Audio</title><style>*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#FFF8F0;color:#222;line-height:1.65} .cover{background:#5E0F1A;color:#fff;padding:56px 22px 44px;text-align:center} .cover h1{font-size:42px;line-height:1.1;margin:12px 0 6px} .cover h1 s{color:#FF8A8A;text-decoration-thickness:5px} .cover .mieux{font-size:62px;color:#FFE9A8;display:block} .cover .sub{font-size:20px;color:#FFD9D9} .cover .tag{margin:22px auto 0;max-width:640px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 18px} .btn{display:inline-block;margin-top:22px;background:#FFE9A8;color:#5E0F1A;font-weight:800;padding:12px 22px;border-radius:999px;border:none;cursor:pointer} .wrap{max-width:820px;margin:0 auto;padding:28px 20px 80px} .toc{background:#fff;border:2px solid #5E0F1A;border-radius:16px;padding:20px 22px} .toc a{color:#5E0F1A;text-decoration:none;font-weight:600} h2{color:#5E0F1A;font-size:28px;border-left:6px solid #5E0F1A;padding-left:12px;margin-top:48px} h3{color:#7A1A24} p{font-size:17px} .callout{background:#FFF3CD;border-left:5px solid #E8A020;border-radius:10px;padding:16px 18px;margin:18px 0} .dialogue{background:#fff;border:1px solid #E8D9D0;border-radius:14px;padding:16px 18px;margin:16px 0} .humain{color:#666} .luno{color:#5E0F1A;font-weight:700} .phrases{background:#F2EFFF;border-radius:14px;padding:16px 18px;margin:16px 0} .exo{background:#EAF7EE;border-left:5px solid #2E7D32;border-radius:10px;padding:16px 18px;margin:18px 0} .memo{background:#5E0F1A;color:#fff;border-radius:16px;padding:22px;margin:28px 0} .memo h3{color:#FFE9A8;margin-top:0} .footer{text-align:center;color:#888;font-size:14px;padding:30px 10px} .chapter{scroll-margin-top:180px} .chapter.reading{outline:3px solid #E8A020;border-radius:12px;background:#FFFBEA} #audioBar{position:sticky;top:0;z-index:999;background:#1a1a1a;color:#fff;padding:8px 12px} .compact-row{gap:6px} .engine-toggle{display:flex;background:#333;border-radius:999px;padding:3px;gap:3px} .engine-btn{background:transparent;color:#ccc;border:none;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px} .engine-btn.active{background:#FFE9A8;color:#1a1a1a} #audioDetails{margin-top:8px} #audioDetails.collapsed{display:none} #toggleDetailsBtn{margin-left:auto} #progress{margin-top:8px} #audioBar .row{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center} #audioBar select,#audioBar input[type=range]{background:#333;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 8px} #audioBar button{background:#FFE9A8;color:#1a1a1a;border:none;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer} #audioBar button.secondary{background:#fff;color:#111} #audioBar .status{font-size:13px;color:#FFD9D9;width:100%} #progress{width:100%;height:8px;background:#333;border-radius:999px;overflow:hidden} #progressBar{height:100%;width:0%;background:#FFE9A8} .chapter-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0} .chapter-controls button{background:#5E0F1A;color:#fff;border:none;padding:7px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px} @media(max-width:640px){.cover h1{font-size:32px}.cover .mieux{font-size:46px}}</style></head><body><div id="audioBar"><div class="row compact-row"><strong>🎧 Listen</strong><div class="engine-toggle"><button id="engineBrowserBtn" class="engine-btn active" type="button">Browser Voice</button><button id="enginePiperBtn" class="engine-btn" type="button">Piper WASM</button></div><button id="playBtn">▶ Play</button><button id="pauseBtn" class="secondary">⏸</button><button id="stopBtn" class="secondary">⏹</button><button id="toggleDetailsBtn" class="secondary" type="button">⚙️ Voices ▾</button><select id="engineSelect" style="display:none"><option value="browser">Browser Voice - instant</option><option value="piper">Piper WASM - more realistic</option></select></div><div id="audioDetails" class="details collapsed"><div class="row"><label>Browser voice: <select id="voiceSelect"><option>Loading voices...</option></select></label><label>Piper voice: <select id="piperVoice"><option value="lessac">Lessac - US Female, calm</option><option value="ryan">Ryan - US Male, calm</option><option value="amy">Amy - US Female, warm</option></select></label><label>Speed: <input id="rate" type="range" min="0.7" max="1.5" step="0.05" value="1"> <span id="rateVal">1.0x</span></label></div><div class="row" style="margin-top:8px"><button id="playAllBtn" class="secondary">Play from here to end</button><button id="prevBtn" class="secondary">Prev chapter</button><button id="nextBtn" class="secondary">Next chapter</button><label style="font-size:13px"><input type="checkbox" id="highlightChk" checked> Highlight while reading</label></div><div class="row"><div class="status" id="audioStatus">Ready. Browser Voice = instant. Piper WASM = more realistic, downloads voice once (~60 MB) on first use.</div></div></div><div class="row"><div id="progress"><div id="progressBar"></div></div></div></div><div class="cover"><div style="font-size:64px">Wolf</div><div style="letter-spacing:2px;font-size:13px;font-weight:800;opacity:.9">LUNO'S CODE</div><h1>I'm going <s>bad</s><span class="mieux">BETTER</span>socially...</h1><div class="sub">Become harder to destabilize, without becoming cold.</div><div class="tag">You don't need to become extroverted, dominant, or calculating. You need one thing: stay calm enough to choose your reaction instead of suffering the automatic one.</div><div style="margin-top:18px;font-size:14px;opacity:.9">Complete ebook + integrated audio - Browser Voice or Piper WASM</div><button class="btn" onclick="document.getElementById('audioBar').scrollIntoView({behavior:'smooth'})">Listen now</button></div><div class="wrap"><div class="toc"><h2>Table of Contents - All Chapters</h2><p><strong>How to listen:</strong> Click Play this chapter at the top, or click Listen on any chapter. Use <strong>Browser Voice</strong> for instant playback, or <strong>Piper WASM</strong> for a more realistic, podcast-like voice. Piper works 100% in your browser, no server, after the first download.</p><ol><li><a href="#intro">Introduction: You Know This Feeling</a></li><li><a href="#methode">The Luno Method: Observe, Understand, Choose</a></li><li><a href="#parcours">Choose Your Personalized Path</a></li><li><a href="#c1">1. Answering Intrusive Questions Without Telling Your Whole Life</a></li>
+<li><a href="#c2">2. Stop Justifying Every Decision</a></li>
+<li><a href="#c3">3. Say No Without Looking for the Perfect Excuse</a></li>
+<li><a href="#c4">4. Taking Back the Floor When You Are Cut Off</a></li>
+<li><a href="#c5">5. Responding to Mockery and Humiliating Remarks</a></li>
+<li><a href="#c6">6. Handling Pushy People and Passive-Aggressives</a></li>
+<li><a href="#c7">7. Reacting to Provocation, Then to the Reproach</a></li>
+<li><a href="#c8">8. When People Minimize Your Wins or Twist Your Words</a></li>
+<li><a href="#c9">9. Using Silence Without Wanting to Fill It</a></li>
+<li><a href="#c10">10. Telling a Useful Criticism from a Provocation</a></li>
+<li><a href="#c11">11. Setting Boundaries Without Becoming Aggressive</a></li>
+<li><a href="#c12">12. Expressing Disagreement Without Creating a Conflict</a></li>
+<li><a href="#c13">13. Adapting Your Reactions: Work, Family, Friends, Online</a></li>
+<li><a href="#c14">14. Getting Out of the Fear of Judgment and Expressing Yourself Comfortably</a></li>
+<li><a href="#c15">15. Stop Stressing in Public</a></li>
+<li><a href="#c16">16. No Longer Feeling Embarrassed in Front of People or Blushing</a></li>
+<li><a href="#c17">17. Speaking in Public Without Trembling</a></li>
+<li><a href="#c18">18. Managing Stage Fright Before an Oral or Interview</a></li>
+<li><a href="#c19">19. Daring to Speak Up in a Meeting</a></li>
+<li><a href="#c20">20. No Longer Replaying Your Conversations All Night</a></li>
+<li><a href="#c21">21. Stop Overthinking Before Sending a Message</a></li>
+<li><a href="#c22">22. Managing Social Anxiety in Daily Life</a></li>
+<li><a href="#c23">23. Making Friends as an Adult</a></li>
+<li><a href="#c24">24. Entering a Group Without Knowing Anyone</a></li>
+<li><a href="#c25">25. Making the First Move Without Looking Like a Pusher</a></li>
+<li><a href="#c26">26. Managing Silences in a Conversation</a></li>
+<li><a href="#c27">27. Restarting a Conversation Without Being Heavy</a></li>
+<li><a href="#c28">28. Becoming Interesting Without Inventing a Life</a></li>
+<li><a href="#c29">29. Managing Arguments Without Running Away or Shouting</a></li>
+<li><a href="#c30">30. Talking to Someone You Like</a></li>
+<li><a href="#c31">31. Managing a Date Without Panicking</a></li>
+<li><a href="#c32">32. Responding to Ghosting or Being Left on Seen</a></li>
+<li><a href="#c33">33. Managing Other People's Gaze at the Gym, in the Street</a></li>
+<li><a href="#c34">34. No Longer Seeking Everyone's Validation</a></li>
+<li><a href="#c35">35. Building Confidence That Lasts</a></li>
+<li><a href="#c36">36. Managing Shyness When You Are Introverted</a></li>
+<li><a href="#c37">37. Expressing Yourself with a Calm and Steady Voice</a></li>
+<li><a href="#c38">38. Becoming Charismatic in Your Own Way</a></li>
+<li><a href="#c39">39. BUSINESS 1 - Daring to Sell Without Shame</a></li>
+<li><a href="#c40">40. BUSINESS 2 - Negotiating Your Salary or Your Prices</a></li>
+<li><a href="#c41">41. BUSINESS 3 - Pitching Your Project in 30 Seconds</a></li>
+<li><a href="#c42">42. BUSINESS 4 - Managing a Difficult Client</a></li>
+<li><a href="#c43">43. BUSINESS 5 - Networking Without Being Fake</a></li>
+<li><a href="#c44">44. BUSINESS 6 - Selling Yourself Online Without Disguising Yourself</a></li>
+<li><a href="#c45">45. BUSINESS 7 - Saying No to a Client Without Losing the Client</a></li>
+<li><a href="#c46">46. Managing a Conflict at Work Without Being Walked Over</a></li>
+<li><a href="#c47">47. Telling Your Boss You Are Overloaded</a></li>
+<li><a href="#c48">48. Managing Jealousy and Comparisons</a></li>
+<li><a href="#c49">49. The Luno 30-Day Plan</a></li>
+<li><a href="#c50">50. Your New Reflex: What You Keep for Life</a></li>
+<li><a href="#c51">51. How to Stop Being Too Nice and Finally Stand Out to Others</a></li>
+<li><a href="#c52">52. How to Improve Socially - Approaching People</a></li>
+</ol></div><section class="chapter" id="intro" data-title="Introduction"><h2>Introduction: You Know This Feeling</h2><p>You are in a group. Everyone is talking. You have something to say, but you don't say it. Or you say it, and someone cuts you off, and you just stop. Later, at night, you replay the scene: 'I should have said this. Why did I say that?'</p><p>You are not alone. And you are not broken. You just never learned a method for social situations. School taught you math, not how to say no without guilt, how to answer a mockery, how to enter a group.</p><p>This book is that method. Luno the wolf is your guide. He is not loud. He is not dominant. He is calm. He observes, he understands, he chooses. And because he chooses, he is respected.</p><div class="callout"><strong>Luno's promise:</strong> You will not become someone else. You will become a calmer version of you, with sentences, reflexes, and choices.</div></section><section class="chapter" id="methode" data-title="The Luno Method"><h2>The Luno Method: Observe, Understand, Choose</h2><p><strong>1. Observe:</strong> What just happened, exactly? Not what you think, what happened. 'He cut me off' is a fact. 'He hates me' is a story.</p><p><strong>2. Understand:</strong> What do you want? What does the other person want? What is the real need behind the words?</p><p><strong>3. Choose:</strong> One calm sentence. Then silence. Let it land. You don't need 10 sentences. One is enough.</p><div class="exo"><strong>Exercise:</strong> Today, observe one social moment without reacting immediately. Breathe 3 seconds. Then choose. Write it down tonight.</div></section><section class="chapter" id="parcours" data-title="Choose Your Personalized Path"><h2>Choose Your Personalized Path</h2><p><strong>If you fear judgment:</strong> Start with Chapters 14, 15, 16, 17, 20.</p><p><strong>If you are too nice:</strong> Start with Chapters 2, 3, 11, 51.</p><p><strong>If you want friends:</strong> Start with Chapters 23, 24, 25, 52.</p><p><strong>If you want to sell / work:</strong> Start with Chapters 39 to 47.</p><p><strong>If you replay everything:</strong> Start with Chapters 20, 21, 35.</p><p>Or read in order. All paths lead to the same reflex: Observe. Understand. Choose.</p></section><section class="chapter" id="c1" data-title="1. Answering Intrusive Questions Without Telling Your Whole Life">
+<h2>1. Answering Intrusive Questions Without Telling Your Whole Life</h2>
+<p class="hook">Someone asks about your salary, your love life, your plans, and your stomach tightens.</p>
+<h3>Why it happens</h3><p>People ask intrusive questions for curiosity, control, or to fill silence. You feel you must answer because you were taught that not answering is rude. It is not. Privacy is not rudeness.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: the question is about you. Understand: you do not owe a full answer to everyone. Choose: a short, warm, closed answer and redirect.</p>
+<div class="dialogue"><p><span class="humain">Before: 'How much do you earn?' -&gt; 'Uh... well... it's complicated...' (10 minutes of justification)</span></p><p><span class="luno">After - Luno: 'Enough to live well. And you, what are you working on right now?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c2" data-title="2. Stop Justifying Every Decision">
+<h2>2. Stop Justifying Every Decision</h2>
+<p class="hook">You say 'I can't come' and then you add 5 excuses, as if your 'no' alone was not enough.</p>
+<h3>Why it happens</h3><p>When you over-explain, you give people material to argue with. 'I can't because I'm tired' becomes 'But you can rest later!' A decision does not need a trial.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are justifying to get permission. Understand: adults do not need permission to choose. Choose: one sentence, calm, no apology.</p>
+<div class="dialogue"><p><span class="humain">Before: 'I can't come, because my cousin... and my car...'</span></p><p><span class="luno">After - Luno: 'I won't be there this time. Have a great evening.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c3" data-title="3. Say No Without Looking for the Perfect Excuse">
+<h2>3. Say No Without Looking for the Perfect Excuse</h2>
+<p class="hook">You want to say no, but you wait for the perfect excuse. It never comes.</p>
+<h3>Why it happens</h3><p>The perfect excuse does not exist. People who respect you accept a simple no. People who push after a simple no were not looking for a reason, they were looking for a yes.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your fear is not the no, it is their reaction. Understand: their disappointment is not your failure. Choose: short no + alternative if you want.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Yes... okay... I guess I can...' (you say yes while hating it)</span></p><p><span class="luno">After - Luno: 'No, I can't this time. Next time?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c4" data-title="4. Taking Back the Floor When You Are Cut Off">
+<h2>4. Taking Back the Floor When You Are Cut Off</h2>
+<p class="hook">You start speaking, someone talks over you, and you just stop. Inside, you are furious.</p>
+<h3>Why it happens</h3><p>Being cut off is not about volume, it is about permission. If you stop every time, people learn that cutting you off works. You need one calm sentence to reclaim your turn.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: they cut you off, not because you are boring. Understand: the group is waiting for someone to hold the floor. Choose: name it, calmly, and finish.</p>
+<div class="dialogue"><p><span class="humain">Before: (you stop, look down, never finish)</span></p><p><span class="luno">After - Luno: 'Let me finish this point, then I want to hear you.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c5" data-title="5. Responding to Mockery and Humiliating Remarks">
+<h2>5. Responding to Mockery and Humiliating Remarks</h2>
+<p class="hook">They laugh at your clothes, your idea, your accent. Everyone looks at you. You laugh too, to survive.</p>
+<h3>Why it happens</h3><p>Mockery works because it puts you in a double bind: if you react, you are 'too sensitive'. If you laugh, you agree. The way out is to stay calm and name what just happened.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: the joke was at your expense, not with you. Understand: the mocker wants a reaction. Choose: one calm line that stops the game.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Haha yeah... it's funny...' (you laugh while hurting)</span></p><p><span class="luno">After - Luno: 'That was a bit mean. I didn't find it funny.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c6" data-title="6. Handling Pushy People and Passive-Aggressives">
+<h2>6. Handling Pushy People and Passive-Aggressives</h2>
+<p class="hook">'Oh, so now you're too good for us?' 'I was just joking, relax.' You know it was not a joke.</p>
+<h3>Why it happens</h3><p>Passive-aggression is an attack disguised as a joke or a compliment. If you accuse, you look paranoid. If you ignore, it continues. You need to make the hidden message visible, gently.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: the tone does not match the words. Understand: they want you to react emotionally. Choose: translate their sentence into plain language, calmly.</p>
+<div class="dialogue"><p><span class="humain">Before: 'No, no, it's fine...' (you swallow it)</span></p><p><span class="luno">After - Luno: 'When you say that, it sounds like you're upset I said no. Are you?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c7" data-title="7. Reacting to Provocation, Then to the Reproach">
+<h2>7. Reacting to Provocation, Then to the Reproach</h2>
+<p class="hook">First they provoke you. Then when you react, they say 'Wow, calm down, why are you angry?'</p>
+<h3>Why it happens</h3><p>This is a classic trap: provoke, then play victim. The goal is to make you look like the problem. The only way out is to not play the second part.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: step 1 was the provocation, step 2 is the reproach. Understand: if you defend your anger, you lose. Choose: talk about step 1, not step 2.</p>
+<div class="dialogue"><p><span class="humain">Before: 'I'm not angry! You started it!' (you look angry)</span></p><p><span class="luno">After - Luno: 'I reacted because you said X. Let's talk about that, not about my reaction.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c8" data-title="8. When People Minimize Your Wins or Twist Your Words">
+<h2>8. When People Minimize Your Wins or Twist Your Words</h2>
+<p class="hook">You share good news. They say 'Yeah, but anyone could do that.' Or they twist what you said.</p>
+<h3>Why it happens</h3><p>Minimizing is often jealousy or insecurity, not truth. Twisting your words is a way to make you defend something you never said. Do not defend the twisted version.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: they changed your sentence. Understand: you do not have to accept their version. Choose: restate your original sentence, once.</p>
+<div class="dialogue"><p><span class="humain">Before: 'No, that's not what I meant...' (10 minutes of defense)</span></p><p><span class="luno">After - Luno: 'That's not what I said. What I said was: I am proud of this.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c9" data-title="9. Using Silence Without Wanting to Fill It">
+<h2>9. Using Silence Without Wanting to Fill It</h2>
+<p class="hook">Silence of 3 seconds feels like 3 hours. So you talk, you laugh, you fill.</p>
+<h3>Why it happens</h3><p>Silence is not rejection. In most conversations, silence means the other person is thinking. People who can hold silence look more confident, even if they feel nervous inside.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you want to fill because you are uncomfortable. Understand: discomfort is not danger. Choose: breathe, smile, wait 3 seconds.</p>
+<div class="dialogue"><p><span class="humain">Before: (silence) 'So yeah... anyway... and also...'</span></p><p><span class="luno">After - Luno: (silence, breath, smile) 'And you, what did you think?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c10" data-title="10. Telling a Useful Criticism from a Provocation">
+<h2>10. Telling a Useful Criticism from a Provocation</h2>
+<p class="hook">One person says 'This part could be clearer' and you grow. Another says 'This is stupid' and you shrink.</p>
+<h3>Why it happens</h3><p>Useful criticism is specific, about the work, and gives you a way to improve. Provocation is vague, about you, and gives you no way forward. Learn to sort them in 5 seconds.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: is it about what you did or who you are? Understand: only the first deserves an answer. Choose: thank for the first, ignore or name the second.</p>
+<div class="dialogue"><p><span class="humain">Before: 'You're right, I'm stupid...' (you take everything personally)</span></p><p><span class="luno">After - Luno: 'Thanks, that part I can improve. For the rest, I don't need insults to improve.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c11" data-title="11. Setting Boundaries Without Becoming Aggressive">
+<h2>11. Setting Boundaries Without Becoming Aggressive</h2>
+<p class="hook">You think setting a boundary means being cold. So you set none, until you explode.</p>
+<h3>Why it happens</h3><p>A boundary is not a wall, it is a door with a handle. You can be warm and clear at the same time. 'I love spending time with you, and I need to go to bed at 11' is a boundary.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are exhausted because you never said stop. Understand: people cannot respect a boundary they never heard. Choose: one clear, kind, specific sentence.</p>
+<div class="dialogue"><p><span class="humain">Before: (you say yes, then resent, then explode)</span></p><p><span class="luno">After - Luno: 'I want to help, and I can do 30 minutes, not 3 hours. Is that okay?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c12" data-title="12. Expressing Disagreement Without Creating a Conflict">
+<h2>12. Expressing Disagreement Without Creating a Conflict</h2>
+<p class="hook">You either agree to keep peace, or you disagree and it becomes a fight. There is a third way.</p>
+<h3>Why it happens</h3><p>Disagreement becomes conflict when it becomes about identity: 'You are wrong' vs 'I see it differently'. Use 'I' language, one point at a time, and show you heard them first.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: they want to be heard, not to be right. Understand: you can disagree and stay connected. Choose: 'I hear you, and I see it differently because...'</p>
+<div class="dialogue"><p><span class="humain">Before: 'No, that's stupid, that's not true!'</span></p><p><span class="luno">After - Luno: 'I hear you. I see it differently: for me, it's more about...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c13" data-title="13. Adapting Your Reactions: Work, Family, Friends, Online">
+<h2>13. Adapting Your Reactions: Work, Family, Friends, Online</h2>
+<p class="hook">What works with friends does not work with your boss. What works at work does not work with family.</p>
+<h3>Why it happens</h3><p>At work: short, professional, written if needed. With family: warmer, slower, with history in mind. With friends: direct, with humor. Online: never answer angry in public, move to private.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: who is in front of you? Understand: the same sentence changes meaning with context. Choose: adapt the form, keep the same respect.</p>
+<div class="dialogue"><p><span class="humain">Before: same angry reply everywhere</span></p><p><span class="luno">After - Luno at work: 'I understand the deadline. I can do X by Friday, not Y. Let's prioritize.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c14" data-title="14. Getting Out of the Fear of Judgment and Expressing Yourself Comfortably">
+<h2>14. Getting Out of the Fear of Judgment and Expressing Yourself Comfortably</h2>
+<p class="hook">You imagine everyone watching you, judging your voice, your clothes, your words.</p>
+<h3>Why it happens</h3><p>The spotlight effect: we think people notice 50 percent of our stress, they notice about 10 percent. Your blush, your shaky voice, your pause - they barely see it.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your brain is zooming on you. Understand: others are zooming on themselves. Choose: focus on one person, one message, not the whole room.</p>
+<div class="dialogue"><p><span class="humain">Before: (you stay silent in the group to avoid judgment)</span></p><p><span class="luno">After - Luno: 'I was nervous, but I want to say this: I think...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c15" data-title="15. Stop Stressing in Public">
+<h2>15. Stop Stressing in Public</h2>
+<p class="hook">Your heart beats fast in the supermarket, in the street, in the waiting room. You feel exposed.</p>
+<h3>Why it happens</h3><p>Public stress is your body preparing for danger where there is none. Your body is not your enemy, it is an alarm that is too sensitive. You can lower it with breath and focus.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your body is in alert. Understand: you are not in danger. Choose: feet on the ground, slow breath, look at one object.</p>
+<div class="dialogue"><p><span class="humain">Before: (you avoid going out)</span></p><p><span class="luno">After - Luno: 'Okay, I'm stressed. I breathe, I walk, I look at the shelves. I'm okay.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c16" data-title="16. No Longer Feeling Embarrassed in Front of People or Blushing">
+<h2>16. No Longer Feeling Embarrassed in Front of People or Blushing</h2>
+<p class="hook">You blush, you feel everyone sees it, you blush more. It is a loop.</p>
+<h3>Why it happens</h3><p>Blushing is blood, not shame. The more you try to hide it, the more you blush. The trick is to name it once, then continue. When you name it, it loses power.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are blushing. Understand: people find it human, not ridiculous. Choose: 'I blush easily, anyway...' and continue.</p>
+<div class="dialogue"><p><span class="humain">Before: (you hide your face, you stop talking)</span></p><p><span class="luno">After - Luno: 'Yes, I blush when I talk about this. Anyway, what I wanted to say...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c17" data-title="17. Speaking in Public Without Trembling">
+<h2>17. Speaking in Public Without Trembling</h2>
+<p class="hook">Your voice shakes, your hands shake, you forget your words.</p>
+<h3>Why it happens</h3><p>Trembling comes from adrenaline plus holding your breath. If you breathe and plant your feet, the trembling drops in 60 seconds. Preparation plus one anchor sentence helps more than talent.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your hands shake. Understand: it is adrenaline, it will pass. Choose: slow breath, feet planted, one sentence at a time.</p>
+<div class="dialogue"><p><span class="humain">Before: (you rush, you mumble, you finish in 30 seconds)</span></p><p><span class="luno">After - Luno: (breath) 'Hello, I'm Luno. Today I want to talk about one thing...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c18" data-title="18. Managing Stage Fright Before an Oral or Interview">
+<h2>18. Managing Stage Fright Before an Oral or Interview</h2>
+<p class="hook">The night before, you replay everything. The morning, your stomach is in knots.</p>
+<h3>Why it happens</h3><p>Stage fright is normal. Even confident people have it. The difference is they have a routine: prepare 3 points, sleep, arrive early, breathe, and accept that the first 30 seconds will be the hardest.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your brain is rehearsing disaster. Understand: rehearsing disaster does not prevent it. Choose: rehearse your opening sentence 5 times, then stop.</p>
+<div class="dialogue"><p><span class="humain">Before: (you stay up all night worrying)</span></p><p><span class="luno">After - Luno: 'My 3 points are: 1, 2, 3. I know my first sentence. I'm ready.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c19" data-title="19. Daring to Speak Up in a Meeting">
+<h2>19. Daring to Speak Up in a Meeting</h2>
+<p class="hook">You have a good idea, but someone else says it first. Or you stay silent, then regret it.</p>
+<h3>Why it happens</h3><p>In meetings, the first 5 minutes decide who will speak. If you speak early, even a small sentence, your brain learns you have a place. Prepare one sentence before the meeting.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are waiting for the perfect moment. Understand: the perfect moment is the first 5 minutes. Choose: one prepared sentence, early.</p>
+<div class="dialogue"><p><span class="humain">Before: (you stay silent for 1 hour)</span></p><p><span class="luno">After - Luno: 'I agree with that point, and I'd add one thing...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c20" data-title="20. No Longer Replaying Your Conversations All Night">
+<h2>20. No Longer Replaying Your Conversations All Night</h2>
+<p class="hook">At 2am, you replay: 'Why did I say that? I should have said this.'</p>
+<h3>Why it happens</h3><p>Replaying is your brain trying to fix the past. But the past is fixed. What you can fix is the next conversation. Give your brain a closing ritual.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are replaying. Understand: replaying does not change what happened. Choose: write 1 lesson, then close the file.</p>
+<div class="dialogue"><p><span class="humain">Before: (you replay for 2 hours, you cannot sleep)</span></p><p><span class="luno">After - Luno: 'Lesson: next time, I'll say X. Now, I sleep. It's done.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c21" data-title="21. Stop Overthinking Before Sending a Message">
+<h2>21. Stop Overthinking Before Sending a Message</h2>
+<p class="hook">You write, delete, rewrite, ask a friend, wait, delete again. A 10-second message takes 30 minutes.</p>
+<h3>Why it happens</h3><p>Overthinking a message is fear of being judged by text. But most people read your message in 3 seconds and forget it. Send, then do something else.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are editing to be perfect. Understand: perfect does not exist in text. Choose: write, read once, send, put phone down.</p>
+<div class="dialogue"><p><span class="humain">Before: (you never send, or you send 10 messages in a row)</span></p><p><span class="luno">After - Luno: 'Hey, I liked your idea. Want to talk about it Thursday?' (send, breathe)</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c22" data-title="22. Managing Social Anxiety in Daily Life">
+<h2>22. Managing Social Anxiety in Daily Life</h2>
+<p class="hook">Every day feels like a performance: at school, at work, at the bakery.</p>
+<h3>Why it happens</h3><p>Social anxiety is not shyness, it is a system that overestimates danger and underestimates your ability. You can retrain it with small, daily exposures: one hello, one question, one compliment.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your alarm is too sensitive. Understand: you are stronger than your alarm thinks. Choose: one small exposure per day, not 20.</p>
+<div class="dialogue"><p><span class="humain">Before: (you avoid everyone)</span></p><p><span class="luno">After - Luno: 'Today, one hello. Just one. I can do one.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c23" data-title="23. Making Friends as an Adult">
+<h2>23. Making Friends as an Adult</h2>
+<p class="hook">As a kid, friends were easy. As an adult, everyone is busy, everyone already has their group.</p>
+<h3>Why it happens</h3><p>Adult friendship needs 3 things: repetition, vulnerability, and initiative. Same place, same time, small honest sharing, and you propose the next step. No one will do it for you.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you wait for others to invite you. Understand: everyone is waiting. Choose: propose. 'Want to grab coffee Thursday?'</p>
+<div class="dialogue"><p><span class="humain">Before: (you hope someone will invite you)</span></p><p><span class="luno">After - Luno: 'I liked talking with you. Want to grab a coffee Thursday at 5?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c24" data-title="24. Entering a Group Without Knowing Anyone">
+<h2>24. Entering a Group Without Knowing Anyone</h2>
+<p class="hook">You arrive, everyone already knows each other, you feel like an outsider.</p>
+<h3>Why it happens</h3><p>Groups look closed from outside, but they are often open from inside. Go to a person alone or a pair, not the big group of 8. Arrive early, when groups are not yet formed.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: the group is not against you, it is just already formed. Understand: one person is easier than 8. Choose: one person, one simple sentence.</p>
+<div class="dialogue"><p><span class="humain">Before: (you stay in the corner on your phone)</span></p><p><span class="luno">After - Luno: 'Hey, I don't know anyone here. I'm Luno. You come here often?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c25" data-title="25. Making the First Move Without Looking Like a Pusher">
+<h2>25. Making the First Move Without Looking Like a Pusher</h2>
+<p class="hook">You want to talk to someone, but you fear looking desperate, creepy, or heavy.</p>
+<h3>Why it happens</h3><p>The difference between a pusher and a kind person is not the first sentence, it is what you do after a 'no'. A pusher insists. A kind person says 'No worries, have a good day' and leaves calmly.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: your fear is about how you will be seen. Understand: one polite sentence is never pushing. Choose: one sentence, one listen, respect the answer.</p>
+<div class="dialogue"><p><span class="humain">Before: (you ask 10 questions in a row)</span></p><p><span class="luno">After - Luno: 'Hi, I'm Luno. I liked what you said about your project. Do you do that often?' (one question, listen)</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c26" data-title="26. Managing Silences in a Conversation">
+<h2>26. Managing Silences in a Conversation</h2>
+<p class="hook">Silence of 3 seconds, panic, you talk non-stop.</p>
+<h3>Why it happens</h3><p>Silence is not failure. It is space. People who can hold silence look calm. People who fill every silence look anxious, even if they are not.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you want to fill. Understand: the other person may be thinking. Choose: smile, breathe, ask a question.</p>
+<div class="dialogue"><p><span class="humain">Before: (you talk non-stop to avoid silence)</span></p><p><span class="luno">After - Luno: (silence, smile, sip) 'And you, what do you like about it?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c27" data-title="27. Restarting a Conversation Without Being Heavy">
+<h2>27. Restarting a Conversation Without Being Heavy</h2>
+<p class="hook">You want to text someone after 2 weeks of silence, but you fear looking needy.</p>
+<h3>Why it happens</h3><p>Restarting is normal. Everyone does it. Use a specific reference, not a vague 'Hey, what's up?' Specific shows you remembered them.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you fear being heavy. Understand: one specific, light message is not heavy. Choose: one reference + one question.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Hey... you there? Why don't you answer?'</span></p><p><span class="luno">After - Luno: 'Hey, I saw your video about running. Did you do the race?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c28" data-title="28. Becoming Interesting Without Inventing a Life">
+<h2>28. Becoming Interesting Without Inventing a Life</h2>
+<p class="hook">You think you need an amazing life to be interesting. You don't. You need curiosity.</p>
+<h3>Why it happens</h3><p>Interesting people are not people with amazing lives, they are people who listen, ask good questions, and share one honest detail. Curiosity is more attractive than performance.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you try to impress. Understand: people remember how you made them feel, not what you did. Choose: ask, listen, share one real thing.</p>
+<div class="dialogue"><p><span class="humain">Before: (you list your achievements to impress)</span></p><p><span class="luno">After - Luno: 'What do you enjoy most right now? For me, it's...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c29" data-title="29. Managing Arguments Without Running Away or Shouting">
+<h2>29. Managing Arguments Without Running Away or Shouting</h2>
+<p class="hook">You either shut down and leave, or you shout and regret. There is a middle.</p>
+<h3>Why it happens</h3><p>Arguments escalate when you talk about identity instead of behavior. 'You are selfish' escalates. 'When you did X, I felt Y' de-escalates. Use one point, one breath, one pause.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are about to shout or flee. Understand: both are fear. Choose: pause, name the behavior, propose a solution.</p>
+<div class="dialogue"><p><span class="humain">Before: 'You always do this! You never listen!'</span></p><p><span class="luno">After - Luno: 'When you left without telling me, I felt worried. Can we agree to text next time?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c30" data-title="30. Talking to Someone You Like">
+<h2>30. Talking to Someone You Like</h2>
+<p class="hook">Your heart races, you forget words, you act weird around them.</p>
+<h3>Why it happens</h3><p>Liking someone makes your brain treat them as high-stakes. The trick is to lower the stakes: talk to them as a person first, not as a potential partner. One normal conversation before any declaration.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you put them on a pedestal. Understand: they are a person, like you. Choose: one normal, friendly conversation, no pressure.</p>
+<div class="dialogue"><p><span class="humain">Before: (you stare, you avoid, you overthink for weeks)</span></p><p><span class="luno">After - Luno: 'Hey, I liked what you said in class. You do that often?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c31" data-title="31. Managing a Date Without Panicking">
+<h2>31. Managing a Date Without Panicking</h2>
+<p class="hook">You imagine the worst date ever, and you panic before it even starts.</p>
+<h3>Why it happens</h3><p>A date is not an exam. It is two people seeing if they enjoy talking. Prepare 3 questions, arrive early, choose a short, simple place. If it goes well, propose a second one.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you imagine disaster. Understand: the worst date is not the end of the world. Choose: one question, one listen, one honest moment.</p>
+<div class="dialogue"><p><span class="humain">Before: (you cancel the date to avoid stress)</span></p><p><span class="luno">After - Luno: 'I was a bit nervous. And you, what do you like to do when you're not working?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c32" data-title="32. Responding to Ghosting or Being Left on Seen">
+<h2>32. Responding to Ghosting or Being Left on Seen</h2>
+<p class="hook">You see 'seen', no reply. You check every 5 minutes. You write 3 more messages.</p>
+<h3>Why it happens</h3><p>Ghosting hurts because it is ambiguous. But chasing someone who ghosted you hurts more. One calm follow-up, then you stop. Their silence is an answer.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you want to chase for closure. Understand: closure comes from you, not from them. Choose: one message, then move on.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Why don't you answer? Did I do something? Hello??'</span></p><p><span class="luno">After - Luno: 'Hey, no worries if you're busy. I'm here if you want to talk. Have a good week.' (then stop)</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c33" data-title="33. Managing Other People's Gaze at the Gym, in the Street">
+<h2>33. Managing Other People's Gaze at the Gym, in the Street</h2>
+<p class="hook">You feel everyone watching you at the gym, in the street, in the store.</p>
+<h3>Why it happens</h3><p>People at the gym are looking at themselves in the mirror, not at you. People in the street are thinking about their day. The gaze you fear is mostly your own gaze on yourself.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you feel watched. Understand: others are busy with themselves. Choose: focus on your exercise, your walk, your music.</p>
+<div class="dialogue"><p><span class="humain">Before: (you avoid the gym because of the gaze)</span></p><p><span class="luno">After - Luno: 'I'm here for me. I do my set, I breathe, I leave. That's enough.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c34" data-title="34. No Longer Seeking Everyone's Validation">
+<h2>34. No Longer Seeking Everyone's Validation</h2>
+<p class="hook">You post, you wait for likes. You speak, you wait for approval. Your mood depends on others.</p>
+<h3>Why it happens</h3><p>Validation from others is like sugar: quick high, quick crash. Real confidence comes from keeping small promises to yourself: I said I would do it, I did it.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you wait for applause to feel okay. Understand: applause is not stable. Choose: one promise to yourself per day, keep it.</p>
+<div class="dialogue"><p><span class="humain">Before: (you delete your post because it got few likes)</span></p><p><span class="luno">After - Luno: 'I posted because I liked it. If it helps one person, it's enough.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c35" data-title="35. Building Confidence That Lasts">
+<h2>35. Building Confidence That Lasts</h2>
+<p class="hook">You want confidence now, immediately. But confidence is not a feeling, it is a record.</p>
+<h3>Why it happens</h3><p>Confidence is not 'I am sure I will succeed'. It is 'I have tried before, I survived, I can try again'. Keep a small file of your wins: every time you dared, even a little.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you think confident people feel no fear. Understand: they feel fear and act anyway. Choose: one brave action, write it down.</p>
+<div class="dialogue"><p><span class="humain">Before: (you wait to feel confident to act)</span></p><p><span class="luno">After - Luno: 'I was scared, I did it anyway. I add it to my wins.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c36" data-title="36. Managing Shyness When You Are Introverted">
+<h2>36. Managing Shyness When You Are Introverted</h2>
+<p class="hook">You are introverted, you need time alone, people think you are cold or weird.</p>
+<h3>Why it happens</h3><p>Introversion is not a flaw, it is a wiring. You recharge alone, you prefer deep conversations to small talk. The goal is not to become extroverted, it is to be an introvert who can choose when to speak.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are tired after social time. Understand: you need recovery, not isolation forever. Choose: 1 social moment, then 1 recovery moment.</p>
+<div class="dialogue"><p><span class="humain">Before: (you force yourself to be extroverted, then crash)</span></p><p><span class="luno">After - Luno: 'I need an hour alone to recharge, then I'll join you. I like being with you, in my way.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c37" data-title="37. Expressing Yourself with a Calm and Steady Voice">
+<h2>37. Expressing Yourself with a Calm and Steady Voice</h2>
+<p class="hook">Your voice goes up, fast, when you are stressed. People do not hear your message.</p>
+<h3>Why it happens</h3><p>A calm voice is not a low voice, it is a slow, grounded voice. Feet on the ground, breath in the belly, one sentence at a time, pause at the end. People listen more when you speak slower.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you speak fast to finish quickly. Understand: fast = anxious to listeners. Choose: slow down by 20 percent, pause, breathe.</p>
+<div class="dialogue"><p><span class="humain">Before: (you rush, you mumble, you apologize)</span></p><p><span class="luno">After - Luno: (breath) 'What I want to say is this...' (slow, calm)</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c38" data-title="38. Becoming Charismatic in Your Own Way">
+<h2>38. Becoming Charismatic in Your Own Way</h2>
+<p class="hook">You think charisma is being loud, funny, dominant. It is not.</p>
+<h3>Why it happens</h3><p>Charisma is 3 things: presence (you listen), warmth (you are kind), and clarity (you say what you mean). You do not need to be the loudest. You need to be the most present.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you try to copy extroverts. Understand: your charisma is in your calm. Choose: eye contact, one question, one honest reaction.</p>
+<div class="dialogue"><p><span class="humain">Before: (you try to be funny all the time)</span></p><p><span class="luno">After - Luno: 'I really listened to what you said. It made me think.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c39" data-title="39. BUSINESS 1 - Daring to Sell Without Shame">
+<h2>39. BUSINESS 1 - Daring to Sell Without Shame</h2>
+<p class="hook">You feel selling is dirty, pushy, fake. So you never sell, and your work stays invisible.</p>
+<h3>Why it happens</h3><p>Selling is not pushing, it is helping someone decide. If your product helps, not talking about it is not kindness, it is hiding. Talk about the problem you solve, not about you.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you feel shame when you sell. Understand: shame comes from thinking selling = lying. Choose: one honest sentence about who you help.</p>
+<div class="dialogue"><p><span class="humain">Before: (you never mention your offer)</span></p><p><span class="luno">After - Luno: 'I help shy people speak calmly. If that speaks to you, here is how it works.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c40" data-title="40. BUSINESS 2 - Negotiating Your Salary or Your Prices">
+<h2>40. BUSINESS 2 - Negotiating Your Salary or Your Prices</h2>
+<p class="hook">You accept the first price, because you fear losing the client or the job.</p>
+<h3>Why it happens</h3><p>Negotiation is not a fight, it is a conversation about value. Prepare your number, say it calmly, then be silent. Silence after a price is power.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you lower your price to be liked. Understand: being liked does not pay rent. Choose: one number, one silence.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Well... I can do 200... or 150... or even 100 if you want...'</span></p><p><span class="luno">After - Luno: 'My price is 500 for this. Take your time to think.' (silence)</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c41" data-title="41. BUSINESS 3 - Pitching Your Project in 30 Seconds">
+<h2>41. BUSINESS 3 - Pitching Your Project in 30 Seconds</h2>
+<p class="hook">You explain your project for 10 minutes, people are lost.</p>
+<h3>Why it happens</h3><p>A good pitch is: who you help + what problem + what changes. One sentence each. 30 seconds, not 10 minutes. If they want more, they will ask.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you explain everything. Understand: people need one clear image. Choose: 3 sentences, then stop.</p>
+<div class="dialogue"><p><span class="humain">Before: (10-minute confused pitch)</span></p><p><span class="luno">After - Luno: 'I help shy people speak calmly. Today they stay silent in groups. After my guide, they speak calmly. Want to see how?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c42" data-title="42. BUSINESS 4 - Managing a Difficult Client">
+<h2>42. BUSINESS 4 - Managing a Difficult Client</h2>
+<p class="hook">A client is rude, late, demanding. You want to please, then you explode.</p>
+<h3>Why it happens</h3><p>A difficult client needs a clear frame, early. What you do, by when, for what price, and what you do not do. Write it. If they cross it, name it calmly, once.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you have no frame. Understand: no frame = no respect. Choose: write the frame, repeat it calmly.</p>
+<div class="dialogue"><p><span class="humain">Before: (you say yes to everything, then resent)</span></p><p><span class="luno">After - Luno: 'I understand. What I can do is X by Friday. What I cannot do is Y. Let's choose.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c43" data-title="43. BUSINESS 5 - Networking Without Being Fake">
+<h2>43. BUSINESS 5 - Networking Without Being Fake</h2>
+<p class="hook">You hate networking because it feels fake, like using people.</p>
+<h3>Why it happens</h3><p>Real networking is not collecting contacts, it is collecting conversations. Ask about their work, listen, help with one small thing. People remember helpers, not collectors.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you try to impress everyone. Understand: one real conversation beats 20 business cards. Choose: one person, one real question.</p>
+<div class="dialogue"><p><span class="humain">Before: (you distribute cards, you forget names)</span></p><p><span class="luno">After - Luno: 'What are you working on right now that excites you? I want to hear.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c44" data-title="44. BUSINESS 6 - Selling Yourself Online Without Disguising Yourself">
+<h2>44. BUSINESS 6 - Selling Yourself Online Without Disguising Yourself</h2>
+<p class="hook">You feel you must be loud, perfect, always happy online to sell.</p>
+<h3>Why it happens</h3><p>People do not buy from perfect, they buy from real. Show your process, your doubts, your small wins. Your calm is your brand, not your mask.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you copy loud creators. Understand: your audience wants your calm. Choose: one honest post per week, in your voice.</p>
+<div class="dialogue"><p><span class="humain">Before: (you copy others, you feel fake)</span></p><p><span class="luno">After - Luno: 'Today I was nervous before my video. I did it anyway. Here is what helped me.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c45" data-title="45. BUSINESS 7 - Saying No to a Client Without Losing the Client">
+<h2>45. BUSINESS 7 - Saying No to a Client Without Losing the Client</h2>
+<p class="hook">You fear that saying no means losing the client forever.</p>
+<h3>Why it happens</h3><p>Saying no clearly often increases respect. Clients respect people who know their limits. Say no to the request, say yes to an alternative.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you fear losing. Understand: a client who leaves because you said no respectfully was not a good client. Choose: no + alternative.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Okay... I'll do it even if I can't...'</span></p><p><span class="luno">After - Luno: 'I can't do that by tomorrow. I can do it by Thursday, or we can do a smaller version tomorrow. What works for you?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c46" data-title="46. Managing a Conflict at Work Without Being Walked Over">
+<h2>46. Managing a Conflict at Work Without Being Walked Over</h2>
+<p class="hook">A colleague takes credit, talks over you, or blames you. You stay silent to keep peace.</p>
+<h3>Why it happens</h3><p>At work, silence is not peace, it is permission. You need one written, factual sentence: what happened, what you need, by when. No emotion, just facts.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you replay the conflict at home. Understand: replaying does not fix it. Choose: one factual, calm conversation, or one email.</p>
+<div class="dialogue"><p><span class="humain">Before: (you complain to friends, you say nothing at work)</span></p><p><span class="luno">After - Luno: 'In the meeting, my idea was presented as yours. I need us to be clear on who does what. Can we talk about it?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c47" data-title="47. Telling Your Boss You Are Overloaded">
+<h2>47. Telling Your Boss You Are Overloaded</h2>
+<p class="hook">You say yes to everything, you burn out, you cry in the bathroom.</p>
+<h3>Why it happens</h3><p>Your boss cannot read your mind. Overload is not a weakness, it is information. Bring facts: what you have, how long it takes, what must wait. Propose a priority.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you are overloaded but you say 'It's fine'. Understand: 'It's fine' hides the problem. Choose: facts + priority + proposal.</p>
+<div class="dialogue"><p><span class="humain">Before: 'Yes, I can do everything, no problem...' (then burnout)</span></p><p><span class="luno">After - Luno: 'I have A, B, C this week. I can do A and B well. C will need to wait or be delegated. What do you want to prioritize?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c48" data-title="48. Managing Jealousy and Comparisons">
+<h2>48. Managing Jealousy and Comparisons</h2>
+<p class="hook">You see others succeeding, you feel behind, small, jealous.</p>
+<h3>Why it happens</h3><p>Comparison is a trap because you compare your behind-the-scenes to their highlight reel. Jealousy is information: it tells you what you want. Use it as a compass, not as a punishment.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you scroll and feel bad. Understand: you are comparing, not living. Choose: one action toward what you want, instead of scrolling.</p>
+<div class="dialogue"><p><span class="humain">Before: (you scroll, you feel jealous, you do nothing)</span></p><p><span class="luno">After - Luno: 'I feel jealous of X. That means I want X. What is one small step I can take today toward X?'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c49" data-title="49. The Luno 30-Day Plan">
+<h2>49. The Luno 30-Day Plan</h2>
+<p class="hook">You read, you feel motivated, then you forget. Motivation fades, systems stay.</p>
+<h3>Why it happens</h3><p>30 days, one small action per day. Week 1: observe. Week 2: one sentence per day. Week 3: one boundary per day. Week 4: one approach per day. Write it, track it, celebrate it.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you want to change everything at once. Understand: small, daily, wins. Choose: one action, today, not 20.</p>
+<div class="dialogue"><p><span class="humain">Before: (you try to change everything in one day, you fail)</span></p><p><span class="luno">After - Luno: 'Week 1: Observe 1 situation per day. Week 2: Say 1 calm sentence per day. Week 3: Say 1 no per day. Week 4: Approach 1 person per day.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c50" data-title="50. Your New Reflex: What You Keep for Life">
+<h2>50. Your New Reflex: What You Keep for Life</h2>
+<p class="hook">You will forget 90 percent of this book. Keep 10 percent that changes everything.</p>
+<h3>Why it happens</h3><p>Keep this: Observe. Understand. Choose. Breathe, 3 seconds. One sentence, calm. Silence is okay. No is complete. You do not need to be perfect to be respected.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you want to remember everything. Understand: one reflex beats 100 phrases. Choose: Observe, Understand, Choose.</p>
+<div class="dialogue"><p><span class="humain">Before: (you try to remember 100 phrases, you forget all)</span></p><p><span class="luno">After - Luno: 'Breathe. Observe. Understand. Choose one calm sentence. Then silence.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c51" data-title="51. How to Stop Being Too Nice and Finally Stand Out to Others">
+<h2>51. How to Stop Being Too Nice and Finally Stand Out to Others</h2>
+<p class="hook">You are too nice, so people forget you. You are kind, but invisible.</p>
+<h3>Why it happens</h3><p>Being too nice is not kindness, it is fear of displeasing. Kindness is: I am kind AND I have boundaries. People respect those who are kind and clear, not those who say yes to everything.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you say yes to be loved. Understand: being loved for your yeses is not being loved for you. Choose: one no, one honest opinion, one time you take your place.</p>
+<div class="dialogue"><p><span class="humain">Before: (you agree with everything, you disappear)</span></p><p><span class="luno">After - Luno: 'I like you, and I disagree on this. I think...'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="c52" data-title="52. How to Improve Socially - Approaching People">
+<h2>52. How to Improve Socially - Approaching People</h2>
+<p class="hook">You want friends, opportunities, relationships, but you never approach anyone.</p>
+<h3>Why it happens</h3><p>Everything starts with one approach. One hello, one question, one listen. 1 approach per day, not 20. One good approach beats 20 rushed ones. In 30 days, you will have talked to 30 people.</p>
+<h3>The Luno Method: Observe, Understand, Choose</h3><p>Observe: you wait for others to come to you. Understand: everyone is waiting. Choose: one approach, today, now.</p>
+<div class="dialogue"><p><span class="humain">Before: (you wait, you never approach)</span></p><p><span class="luno">After - Luno: '1 approach per day. 1 person, 1 sentence, 1 listen. After 30 days, your brain will know: approaching is not dangerous.'</span></p></div>
+<div class="exo"><strong>Your exercise today:</strong> Try the Luno sentence once, in a real situation, even a small one. Write down what happened. You are training a new reflex.</div>
+<div class="callout"><strong>Luno reminder:</strong> Observe. Understand. Choose. One calm sentence, then silence.</div>
+</section>
+<section class="chapter" id="phrases"><h2>The 30 Phrases of Luno to Memorize</h2><p>Keep 5 phrases by heart. Use them when you freeze.</p><div class="phrases"><ol><li>I need a moment to think. I will answer you in a minute.</li><li>That does not work for me. Here is what I can do.</li><li>Let me finish this point, then I want to hear you.</li><li>I hear you, and I see it differently.</li><li>No, I can't this time. Next time?</li><li>I won't be there this time. Have a great evening.</li><li>That was a bit mean. I didn't find it funny.</li><li>When you say that, it sounds like you're upset. Are you?</li><li>That's not what I said. What I said was...</li><li>I want to help, and I can do 30 minutes, not 3 hours.</li><li>I understand the deadline. I can do X by Friday, not Y.</li><li>I'm not comfortable with that. Let's find another way.</li><li>Thanks, that part I can improve.</li><li>I was nervous, but I want to say this.</li><li>I'm Luno. I don't know anyone here. Can I join you?</li><li>Hey, I liked what you said about... Tell me more.</li><li>Hey, no worries if you're busy. I'm here if you want to talk.</li><li>I posted this because I liked it. If it helps one person, it's enough.</li><li>I was scared, I did it anyway.</li><li>I need an hour alone to recharge, then I'll join you.</li><li>What I want to say is this...</li><li>What do you enjoy most right now?</li><li>When you did X, I felt Y. Can we agree to...?</li><li>I hear you. I see it differently because...</li><li>I can't do that by tomorrow. I can do it by Thursday.</li><li>My price is 500 for this. Take your time.</li><li>I have A, B, C. I can do A and B well. C will need to wait.</li><li>I feel jealous of X. That means I want X. What is one step?</li><li>Lesson: next time, I'll say X. Now, I sleep. It's done.</li><li>Observe. Understand. Choose.</li></ol></div></section><section class="chapter" id="scenarios"><h2>12 Scenarios Broken Down Step by Step</h2><p><strong>1. At work, someone cuts you off:</strong> Pause, breathe, say Let me finish, then I want to hear you.</p><p><strong>2. At family dinner, intrusive question:</strong> Smile, short answer, redirect.</p><p><strong>3. Friend mocks you in group:</strong> Calm: That was a bit mean. I didn't find it funny.</p><p><strong>4. Someone insists:</strong> Repeat your no once, same words, same calm.</p><p><strong>5. You are ignored in group:</strong> Speak to one person, not the group.</p><p><strong>6. You blush in public:</strong> Name it: Yes, I blush easily. Anyway...</p><p><strong>7. You want to approach someone:</strong> One sentence, one listen.</p><p><strong>8. Date, silence:</strong> Smile, sip, ask: And you, what do you like about it?</p><p><strong>9. Client is rude:</strong> Frame: I understand. What I can do is X by Friday.</p><p><strong>10. Boss overloads you:</strong> Facts: I have A, B, C. I can do A and B well.</p><p><strong>11. Ghosted:</strong> One calm message, then stop.</p><p><strong>12. You replay at 2am:</strong> Write 1 lesson, close: Lesson: next time, I'll say X. Now I sleep.</p></section><section class="chapter" id="plan7"><h2>The 7-Day Plan to Start</h2><div class="exo"><strong>Day 1:</strong> Say hello + name to 1 person you know but never talk to.<br><strong>Day 2:</strong> Ask 1 question to a cashier, teacher, colleague. Listen.<br><strong>Day 3:</strong> Compliment 1 person on something specific.<br><strong>Day 4:</strong> Talk to 1 person alone for 2 minutes.<br><strong>Day 5:</strong> Reconnect: Want to do that again Thursday?<br><strong>Day 6:</strong> Propose 1 coffee with day and time.<br><strong>Day 7:</strong> Write: Who did you approach? What really happened? What did you learn? Celebrate.</div></section><section class="chapter" id="memo"><h2>Memo Card: What to Do in 10 Seconds</h2><div class="memo"><h3>10-Second Reflex</h3><p>1. Breathe (3 seconds). 2. Feet on ground. 3. Observe: what just happened? 4. Understand: what do I want? 5. Choose one calm sentence. 6. Say it. 7. Silence. Let it land.</p><p>Observe. Understand. Choose.</p></div></section><section class="chapter" id="conclusion"><h2>Conclusion: You Don't Have to Become Someone Else</h2><p>You don't have to become cold, distant, or mean to be respected. You just have to respect yourself, a little more every day.</p><p>You will still sometimes answer too fast. You will still sometimes say yes when you meant no. That's okay. Luno is not perfect either. The difference is now you have sentences, reflexes, a method. You know you can choose.</p><p>Observe. Understand. Choose.</p><p>And the next time the perfect sentence comes to you 10 minutes too late, remember: it will come earlier and earlier, because you are training.</p></section><div class="toc" style="margin-top:30px"><h2>More Sections</h2><ol><li><a href="#phrases">The 30 Phrases of Luno</a></li><li><a href="#scenarios">12 Scenarios</a></li><li><a href="#plan7">7-Day Plan</a></li><li><a href="#memo">Memo Card</a></li><li><a href="#conclusion">Conclusion</a></li></ol></div></div><div class="footer">Luno's Code - I'm going bad BETTER socially...<br>All rights reserved. This guide is for personal use.</div><script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.0/dist/ort.min.js"></script><script>
+let currentChapterId='intro';
+let isPlaying=false; let isPaused=false; let playAllMode=false; let currentUtterance=null; let piperSession=null; let piperLoading=false;
+const statusEl=document.getElementById('audioStatus'); const progressBar=document.getElementById('progressBar'); const voiceSelect=document.getElementById('voiceSelect'); const engineSelect=document.getElementById('engineSelect'); const rateInput=document.getElementById('rate'); const rateVal=document.getElementById('rateVal');
+function setStatus(t){ statusEl.textContent=t; }
+function getChapters(){ return Array.from(document.querySelectorAll('section.chapter')); }
+function setCurrentChapter(id){ currentChapterId=id; document.querySelectorAll('section.chapter').forEach(s=>s.classList.remove('reading')); const el=document.getElementById(id); if(el) el.classList.add('reading'); }
+window.addEventListener('scroll', ()=>{ let best=null, bestTop=99999; getChapters().forEach(s=>{ const r=s.getBoundingClientRect(); if(r.top>=0 && r.top<bestTop){ best=s; bestTop=r.top; } }); if(best) currentChapterId=best.id; });
+getChapters().forEach(sec=>{ const div=document.createElement('div'); div.className='chapter-controls'; const b1=document.createElement('button'); b1.textContent='Listen to this chapter'; b1.onclick=()=>playChapter(sec.id,false); const b2=document.createElement('button'); b2.textContent='Copy text'; b2.onclick=()=>{ navigator.clipboard.writeText(document.getElementById(sec.id).innerText); setStatus('Chapter text copied.'); }; div.appendChild(b1); div.appendChild(b2); sec.appendChild(div); });
+function loadVoices(){ if(!('speechSynthesis' in window)){ voiceSelect.innerHTML='<option>No browser voice</option>'; return; } const all=speechSynthesis.getVoices(); const en=all.filter(v=>v.lang.toLowerCase().startsWith('en')); const list=en.length?en:all; voiceSelect.innerHTML=''; list.forEach(v=>{ const o=document.createElement('option'); o.value=v.name; o.textContent=v.name+' - '+v.lang; voiceSelect.appendChild(o); }); const pref=list.find(v=>/natural|neural|google us english|microsoft aria|samantha|zira/i.test(v.name)); if(pref) voiceSelect.value=pref.name; }
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged=loadVoices; loadVoices(); }
+rateInput.addEventListener('input', ()=> rateVal.textContent=parseFloat(rateInput.value).toFixed(2)+'x');
+function splitSentences(text){ const clean=text.replace(/\s+/g,' ').trim(); const sentences=clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean]; const chunks=[]; let cur=''; sentences.forEach(s=>{ s=s.trim(); if(!s) return; if((cur+' '+s).length>180){ chunks.push(cur); cur=s; } else { cur=cur?cur+' '+s:s; } }); if(cur) chunks.push(cur); return chunks; }
+function getChapterText(id){ const el=document.getElementById(id); if(!el) return ''; const clone=el.cloneNode(true); clone.querySelectorAll('.chapter-controls').forEach(n=>n.remove()); return clone.innerText.replace(/\s+/g,' ').trim(); }
+async function playChapter(id, playAll){ stopAudio(false); setCurrentChapter(id); playAllMode=playAll; const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); if(engineSelect.value==='browser') playWithBrowser(id); else playWithPiper(id); }
+async function playWithBrowser(id){ if(!('speechSynthesis' in window)){ setStatus('Browser voice not supported. Try Piper WASM.'); return; } const text=getChapterText(id); const chunks=splitSentences(text); isPlaying=true; isPaused=false; setStatus('Browser Voice - Reading: '+(document.getElementById(id).dataset.title||id)+' - '+chunks.length+' parts. Speed '+rateInput.value+'x'); let idx=0; function speakNext(){ if(!isPlaying || idx>=chunks.length){ if(isPlaying && playAllMode) nextChapterAuto(); else if(isPlaying){ isPlaying=false; setStatus('Finished.'); progressBar.style.width='0%'; } return; } const u=new SpeechSynthesisUtterance(chunks[idx]); const voices=speechSynthesis.getVoices(); const chosen=voices.find(v=>v.name===voiceSelect.value); if(chosen) u.voice=chosen; u.lang='en-US'; u.rate=parseFloat(rateInput.value); u.onend=()=>{ idx++; progressBar.style.width=Math.round(idx/chunks.length*100)+'%'; if(isPlaying) speakNext(); }; u.onerror=()=>{ idx++; if(isPlaying) speakNext(); }; currentUtterance=u; speechSynthesis.speak(u); } speakNext(); }
+function nextChapterAuto(){ const chapters=getChapters(); const curIdx=chapters.findIndex(c=>c.id===currentChapterId); if(curIdx>=0 && curIdx<chapters.length-1){ playChapter(chapters[curIdx+1].id, true); } else { isPlaying=false; setStatus('Finished the whole ebook. Well done.'); } }
+async function initPiper(){ if(piperSession) return piperSession; if(piperLoading){ setStatus('Piper is already loading, please wait...'); return null; } piperLoading=true; try{ setStatus('Loading Piper WASM - downloading voice model (first time ~60 MB, then cached)... Please keep this tab open.'); let PiperModule=null; try{ PiperModule=await import('https://cdn.jsdelivr.net/npm/piper-tts-web@1.2.0/+esm'); } catch(e1){ try{ PiperModule=await import('https://unpkg.com/piper-tts-web@1.2.0/+esm'); } catch(e2){} } const voiceId=document.getElementById('piperVoice').value; const models={ lessac:{ onnx:'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx', json:'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json' }, ryan:{ onnx:'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ryan/medium/en_US-ryan-medium.onnx', json:'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/ryan/medium/en_US-ryan-medium.onnx.json' }, amy:{ onnx:'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/amy/medium/en_US-amy-medium.onnx', json:'https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/en/en_US/amy/medium/en_US-amy-medium.onnx.json' } }; const m=models[voiceId]||models.lessac; if(PiperModule && PiperModule.Piper){ const piper=await PiperModule.Piper.create({ modelUrl:m.onnx, configUrl:m.json }); piperSession={ type:'piper-web', instance:piper }; setStatus('Piper WASM ready. Press Play again.'); piperLoading=false; return piperSession; } if(typeof ort==='undefined') throw new Error('ONNX Runtime not loaded'); const session=await ort.InferenceSession.create(m.onnx, { executionProviders:['wasm'] }); const cfgResp=await fetch(m.json); const cfg=await cfgResp.json(); piperSession={ type:'onnx', session, config:cfg, model:m }; setStatus('Piper ONNX model loaded.'); piperLoading=false; return piperSession; } catch(err){ piperLoading=false; console.error(err); setStatus('Piper failed to load: '+err.message+' - Switched to Browser Voice.'); engineSelect.value='browser'; return null; } }
+async function playWithPiper(id){ const session=await initPiper(); if(!session){ playWithBrowser(id); return; } const text=getChapterText(id); const chunks=splitSentences(text); isPlaying=true; isPaused=false; setStatus('Piper WASM - Reading: '+(document.getElementById(id).dataset.title||id)+' - '+chunks.length+' parts. More realistic voice, generated in your browser.'); let idx=0; async function playNext(){ if(!isPlaying || idx>=chunks.length){ if(isPlaying && playAllMode) nextChapterAuto(); else if(isPlaying){ isPlaying=false; setStatus('Finished with Piper.'); progressBar.style.width='0%'; } return; } const chunk=chunks[idx]; try{ let audioBlob=null; if(session.type==='piper-web'){ const wav=await session.instance.synthesize(chunk); audioBlob=new Blob([wav], {type:'audio/wav'}); } else { throw new Error('Direct ONNX phonemize needs piper-tts-web - using browser fallback'); } if(audioBlob){ const url=URL.createObjectURL(audioBlob); const audio=new Audio(url); audio.playbackRate=parseFloat(rateInput.value); audio.onended=()=>{ URL.revokeObjectURL(url); idx++; progressBar.style.width=Math.round(idx/chunks.length*100)+'%'; if(isPlaying) playNext(); }; audio.onerror=()=>{ idx++; if(isPlaying) playNext(); }; currentUtterance=audio; await audio.play(); } } catch(e){ console.warn('Piper chunk failed, fallback to browser', e); if(!('speechSynthesis' in window)){ idx++; playNext(); return; } const u=new SpeechSynthesisUtterance(chunk); u.rate=parseFloat(rateInput.value); u.onend=()=>{ idx++; progressBar.style.width=Math.round(idx/chunks.length*100)+'%'; if(isPlaying) playNext(); }; currentUtterance=u; speechSynthesis.speak(u); } } playNext(); }
+function stopAudio(updateStatus){ isPlaying=false; isPaused=false; playAllMode=false; if('speechSynthesis' in window) speechSynthesis.cancel(); if(currentUtterance && currentUtterance.pause){ try{ currentUtterance.pause(); }catch(e){} } if(updateStatus) setStatus('Stopped.'); progressBar.style.width='0%'; }
+function pauseAudio(){ if(!isPlaying) return; isPaused=true; if(engineSelect.value==='browser' && 'speechSynthesis' in window) speechSynthesis.pause(); else if(currentUtterance && currentUtterance.pause) currentUtterance.pause(); setStatus('Paused. Press Play to resume.'); }
+function resumeAudio(){ if(!isPaused){ playChapter(currentChapterId, playAllMode); return; } isPaused=false; if(engineSelect.value==='browser' && 'speechSynthesis' in window) speechSynthesis.resume(); else if(currentUtterance && currentUtterance.play) currentUtterance.play(); setStatus('Resumed.'); }
+document.getElementById('playBtn').addEventListener('click', ()=>{ if(isPaused) resumeAudio(); else playChapter(currentChapterId, false); });
+document.getElementById('playAllBtn').addEventListener('click', ()=> playChapter(currentChapterId, true));
+document.getElementById('pauseBtn').addEventListener('click', pauseAudio);
+document.getElementById('stopBtn').addEventListener('click', ()=> stopAudio(true));
+document.getElementById('prevBtn').addEventListener('click', ()=>{ const ch=getChapters(); const i=ch.findIndex(c=>c.id===currentChapterId); if(i>0) playChapter(ch[i-1].id, false); });
+document.getElementById('nextBtn').addEventListener('click', ()=>{ const ch=getChapters(); const i=ch.findIndex(c=>c.id===currentChapterId); if(i>=0 && i<ch.length-1) playChapter(ch[i+1].id, false); });
+function syncEngineButtons(){ var b=document.getElementById('engineBrowserBtn'); var p=document.getElementById('enginePiperBtn'); if(!b||!p) return; if(engineSelect.value==='piper'){ p.classList.add('active'); b.classList.remove('active'); } else { b.classList.add('active'); p.classList.remove('active'); } }
+document.getElementById('engineBrowserBtn').addEventListener('click', ()=>{ engineSelect.value='browser'; syncEngineButtons(); stopAudio(false); setStatus('Browser Voice selected - instant playback.'); });
+document.getElementById('enginePiperBtn').addEventListener('click', ()=>{ engineSelect.value='piper'; syncEngineButtons(); stopAudio(false); setStatus('Piper WASM selected. Press Play - first load downloads the voice (~60 MB, cached after). For instant playback, use Browser Voice.'); });
+document.getElementById('toggleDetailsBtn').addEventListener('click', ()=>{ var d=document.getElementById('audioDetails'); var btn=document.getElementById('toggleDetailsBtn'); var isClosed=d.classList.contains('collapsed'); d.classList.toggle('collapsed'); btn.textContent = isClosed ? '⚙️ Voices ▴' : '⚙️ Voices ▾'; });
+engineSelect.addEventListener('change', ()=>{ syncEngineButtons(); stopAudio(false); if(engineSelect.value==='piper') setStatus('Piper WASM selected. Press Play - first load downloads the voice (~60 MB, cached after). For instant playback, use Browser Voice.'); else setStatus('Browser Voice selected - instant playback.'); });
+</script></body></html>
